@@ -1,0 +1,340 @@
+{
+ "tool": "p6_roles.py v1",
+ "capture": "scene2a",
+ "roles": {
+  "gbuffer_pass": {
+   "pass_index": 23,
+   "draws": [
+    1602,
+    3016
+   ],
+   "draw_calls": 1415,
+   "size": "2560x1440",
+   "targets": {
+    "o0": {
+     "format": "B8G8R8A8_UNORM",
+     "content_hash_at_last_draw": "f288568a",
+     "semantic": "detail normals (world space, n*0.5+0.5)",
+     "semantic_source": "assumed from scenes 2a/2b"
+    },
+    "o1": {
+     "format": "B8G8R8A8_UNORM",
+     "content_hash_at_last_draw": "58845359",
+     "semantic": "material parameters",
+     "semantic_source": "assumed from scenes 2a/2b"
+    },
+    "o2": {
+     "format": "B8G8R8A8_UNORM",
+     "content_hash_at_last_draw": "6cce3a02",
+     "semantic": "albedo stored as sqrt",
+     "semantic_source": "assumed from scenes 2a/2b"
+    },
+    "o3": {
+     "format": "R16G16B16A16_FLOAT",
+     "content_hash_at_last_draw": "f7009b04",
+     "semantic": "object velocity xy (65504,0 = static) + mask zw",
+     "semantic_source": "assumed from scenes 2a/2b"
+    },
+    "o4": {
+     "format": "B8G8R8A8_UNORM",
+     "content_hash_at_last_draw": "43c350ee",
+     "semantic": "geometric normals (world space)",
+     "semantic_source": "assumed from scenes 2a/2b"
+    }
+   },
+   "evidence": [
+    "single pass with 4x B8G8R8A8_UNORM + 1x R16G16B16A16_FLOAT, all 2560x1440",
+    "float target is slot o3"
+   ],
+   "most_frequent_ps": [
+    {
+     "hash": "cec1fb47486a0e52",
+     "draws": 359
+    },
+    {
+     "hash": "8e812cb944ccca24",
+     "draws": 79
+    },
+    {
+     "hash": "5f0b556f074c2bb1",
+     "draws": 73
+    }
+   ]
+  },
+  "gbuffer_clear_ps": {
+   "stage": "ps",
+   "hash": "cec1fb47486a0e52",
+   "draws": 359,
+   "also_most_frequent": true,
+   "evidence": [
+    "pixel shader of the FIRST draw of the G-buffer pass (a trivial shader that clears the first target)",
+    "in the user REST config this is the shader of the NORMALS group (CRC32 match, 2026-12-12)"
+   ]
+  },
+  "mv_builder_cs": {
+   "stage": "cs",
+   "hash": "5b00b9b850c339a0",
+   "draw": 3017,
+   "dispatch": "ThreadGroupCountX:320, ThreadGroupCountY:180, ThreadGroupCou",
+   "reads": {
+    "depth": "cs-t0",
+    "gbuffer_o3": "cs-t1"
+   },
+   "writes_uav0": {
+    "w": 2560,
+    "h": 1440,
+    "fmt": "R16G16_FLOAT"
+   },
+   "evidence": [
+    "runs after the G-buffer pass",
+    "reads the G-buffer float target (content hash match) and a depth texture",
+    "writes UAV u0 2560x1440 R16G16_FLOAT"
+   ]
+  },
+  "lighting_ps": {
+   "stage": "ps",
+   "hash": "643c8fab6e8d0bce",
+   "draws": 79,
+   "slots": {
+    "ps-t2": "o1",
+    "ps-t3": "o2",
+    "ps-t5": "o0"
+   },
+   "evidence": [
+    "reads the content of o0, o1 and o2 at fixed pixel-shader slots in 79 draws after the G-buffer pass"
+   ]
+  },
+  "light_volume_ps": {
+   "stage": "ps",
+   "hash": "e6cdf37ea833138f",
+   "draws": 9,
+   "slots": {
+    "ps-t4": "o0",
+    "ps-t5": "o1",
+    "ps-t6": "o2",
+    "ps-t7": "o3",
+    "ps-t8": "o4"
+   },
+   "candidates": [
+    {
+     "hash": "e6cdf37ea833138f",
+     "draws": 9,
+     "slots": {
+      "ps-t4": "o0",
+      "ps-t5": "o1",
+      "ps-t6": "o2",
+      "ps-t7": "o3",
+      "ps-t8": "o4"
+     }
+    },
+    {
+     "hash": "c340bcfe6c389fd0",
+     "draws": 4,
+     "slots": {
+      "ps-t3": "o0",
+      "ps-t4": "o1",
+      "ps-t5": "o2",
+      "ps-t6": "o3",
+      "ps-t7": "o4"
+     }
+    },
+    {
+     "hash": "415a922293923fa4",
+     "draws": 2,
+     "slots": {
+      "ps-t5": "o0",
+      "ps-t6": "o1",
+      "ps-t7": "o2",
+      "ps-t8": "o3",
+      "ps-t9": "o4"
+     }
+    },
+    {
+     "hash": "51db2cef7048c6f5",
+     "draws": 1,
+     "slots": {
+      "ps-t3": "o0",
+      "ps-t4": "o1",
+      "ps-t5": "o2",
+      "ps-t6": "o3",
+      "ps-t7": "o4"
+     }
+    },
+    {
+     "hash": "2dbeadd360e560b3",
+     "draws": 1,
+     "slots": {
+      "ps-t3": "o0",
+      "ps-t4": "o1",
+      "ps-t5": "o2",
+      "ps-t6": "o3",
+      "ps-t7": "o4"
+     }
+    }
+   ],
+   "evidence": [
+    "reads the G-buffer float target and o4 contents (sibling variants may exist: see candidates)",
+    "also binds depth at t0 (see draws.csv)"
+   ]
+  },
+  "shadow_mask_ps": {
+   "stage": "ps",
+   "hash": "216d97cbb69b7147",
+   "draws": 10,
+   "candidates": [
+    {
+     "hash": "216d97cbb69b7147",
+     "draws": 10
+    }
+   ],
+   "evidence": [
+    "writes a single full-res R8_UNORM target",
+    "reads an R16_UNORM texture whose height >= 4x width (stacked cascade atlas)",
+    "runs after the G-buffer pass"
+   ]
+  },
+  "final_copy_ps": {
+   "stage": "ps",
+   "hash": "66785b8a2d3db382",
+   "vs": "be147c324c44b9fc",
+   "draw": 4207,
+   "evidence": [
+    "last 3-vertex draw with no render target (back buffer) reading a full-res R16G16B16A16_FLOAT texture"
+   ]
+  },
+  "decal_pass": {
+   "draws": [
+    3199,
+    3298
+   ],
+   "draw_calls": 99,
+   "rt_signature": "o0=07f0c88e,o1=07f0c88e,o2=07f0c88e,o3=07f0c88e",
+   "top_ps": [
+    {
+     "hash": "d0c79de000224986",
+     "draws": 39
+    },
+    {
+     "hash": "a8d5d30ad2cd59d9",
+     "draws": 29
+    },
+    {
+     "hash": "1a2938bbf6b0cb44",
+     "draws": 14
+    },
+    {
+     "hash": "f1ddaaaeaeb2a243",
+     "draws": 4
+    }
+   ],
+   "top_vs": [
+    {
+     "hash": "06e16fa5079cde59",
+     "draws": 38
+    },
+    {
+     "hash": "d241dd6ca4f03df3",
+     "draws": 29
+    },
+    {
+     "hash": "7a13e93b6229035f",
+     "draws": 14
+    },
+    {
+     "hash": "8ac278fab6687209",
+     "draws": 13
+    }
+   ],
+   "evidence": [
+    "most frequent render-target set with exactly 4 targets after the G-buffer pass"
+   ]
+  },
+  "camera_cb": {
+   "content_hash": "358d62cb",
+   "first_seen_draw": 1602,
+   "first_seen_slot": "vs-cb0",
+   "rows": 64,
+   "dumps": 9,
+   "evidence": [
+    "rows 0-2 form an orthonormal 3x3 (view rotation)",
+    "64 rows (>=59, g_CameraParameter is 944 bytes)"
+   ],
+   "params": {
+    "proj_x_scale": 1.36843026,
+    "proj_y_scale": 2.43276501,
+    "jitter_x_ndc": -7.06386563e-05,
+    "jitter_y_ndc": 1.06479229e-05,
+    "jitter_velocity": [
+     0.000234375009,
+     -0.000277777785,
+     0.000117187505,
+     0.000138888892
+    ],
+    "near_row42": [
+     0.0,
+     0.0,
+     0.0,
+     0.100000001
+    ],
+    "w_row43": [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  "camera_vs": {
+   "stage": "vs",
+   "hash": "cf32951906f2186e",
+   "slot": "vs-cb0",
+   "draws": 106,
+   "candidates": [
+    {
+     "hash": "cf32951906f2186e",
+     "slot": "vs-cb0",
+     "draws": 106
+    },
+    {
+     "hash": "8ac278fab6687209",
+     "slot": "vs-cb0",
+     "draws": 95
+    },
+    {
+     "hash": "06e16fa5079cde59",
+     "slot": "vs-cb0",
+     "draws": 38
+    },
+    {
+     "hash": "7a13e93b6229035f",
+     "slot": "vs-cb1",
+     "draws": 29
+    }
+   ],
+   "evidence": [
+    "vertex shader with the camera constant buffer bound at vs-cb0 in the dumped draws (most-drawn first)"
+   ]
+  },
+  "camera_ps": {
+   "stage": "ps",
+   "hash": "d0c79de000224986",
+   "slot": "ps-cb2",
+   "draws": 39,
+   "candidates": [
+    {
+     "hash": "d0c79de000224986",
+     "slot": "ps-cb2",
+     "draws": 39
+    },
+    {
+     "hash": "68078148bdd5eb1e",
+     "slot": "ps-cb2",
+     "draws": 1
+    }
+   ],
+   "evidence": [
+    "pixel shaders with the camera constant buffer bound at a ps-cb slot (REST \"Transforms\" group reads its camera matrices from such a slot)"
+   ]
+  }
+ }
+}

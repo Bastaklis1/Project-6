@@ -1,0 +1,173 @@
+MSBuild version 18.10.1-1.26427.6+3cd27c13e for .NET Framework
+
+  Assembler.cpp
+  decode.cpp
+  decodeDX9.cpp
+  Shaders.cpp
+  reflect.cpp
+  BinaryDecompiler.vcxproj -> F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\BinaryDecompiler\bin\x64\Release\BinaryDecompiler.lib
+  SignatureParser.cpp
+  Generating code
+  Previous IPDB not found, fall back to full compilation.
+  All 1260 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  D3D_Shaders.vcxproj -> F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\D3D_Shaders\bin\x64\Release\D3D_Shaders.exe
+  Assembler.cpp
+  crc32c.cpp
+  Assembler.cpp
+  SignatureParser.cpp
+  DecompileHLSL.cpp
+  CommandList.cpp
+  iid.cpp
+  ini_parser_lite.cpp
+  util.cpp
+  cursor.cpp
+  D3D11Wrapper.cpp
+  DLLMainHook.cpp
+  FrameAnalysis.cpp
+  HackerContext.cpp
+  HackerDevice.cpp
+  HackerDXGI.cpp
+  HookedContext.cpp
+  HookedDevice.cpp
+  SignatureParser.cpp
+  HookedDXGI.cpp
+  Hunting.cpp
+  IniHandler.cpp
+  Input.cpp
+  DecompileHLSL.cpp
+  lock.cpp
+  nvprofile.cpp
+F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\Override.h(137,7): warning C4250: 'KeyOverride': inherits 'Override::Override::ParseIniSection' via dominance [F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\DirectX11.vcxproj]
+  (compiling source file 'CommandList.cpp')
+      F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\Override.h(125,7):
+      see declaration of 'Override::ParseIniSection'
+  
+F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\Override.h(137,7): warning C4250: 'KeyOverride': inherits 'Override::Override::ParseIniSection' via dominance [F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\DirectX11.vcxproj]
+  (compiling source file 'HackerDXGI.cpp')
+      F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\Override.h(125,7):
+      see declaration of 'Override::ParseIniSection'
+  
+C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\include\xutility(4813,18): warning C4244: '=': conversion from 'wchar_t' to 'char', possible loss of data [F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\DirectX11.vcxproj]
+  (compiling source file '../util.cpp')
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\include\xutility(4813,18):
+      the template instantiation context (the oldest one first) is
+          F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\util.cpp(309,26):
+          see reference to function template instantiation 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string<std::_String_iterator<std::_String_val<std::_Simple_types<_Elem>>>,0>(_Iter,_Iter,const _Alloc &)' being compiled
+          with
+          [
+              _Elem=wchar_t,
+              _Iter=std::_String_iterator<std::_String_val<std::_Simple_types<wchar_t>>>,
+              _Alloc=std::allocator<char>
+          ]
+              F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\util.cpp(309,13):
+              see the first reference to 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string' in 'NameFromIID'
+          C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\include\xstring(812,17):
+          see reference to function template instantiation 'void std::basic_string<char,std::char_traits<char>,std::allocator<char>>::_Construct_from_iter<wchar_t*,wchar_t*,_Size_type>(_Iter,const _Sent,_Size)' being compiled
+          with
+          [
+              _Size_type=std::+::_Size_type,
+              _Iter=wchar_t *,
+              _Sent=wchar_t *,
+              _Size=std::+::_Size_type
+          ]
+          C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\include\xstring(968,18):
+          see reference to function template instantiation '_OutIt *std::_Copy_n_unchecked4<wchar_t*,_Size,char*>(_InIt,_SizeTy,_OutIt)' being compiled
+          with
+          [
+              _OutIt=char *,
+              _Size=std::+::_Size_type,
+              _InIt=wchar_t *,
+              _SizeTy=std::+::_Size_type
+          ]
+  
+  cmd_Decompiler.cpp
+  Overlay.cpp
+  Override.cpp
+  profiling.cpp
+  ResourceHash.cpp
+  ShaderRegex.cpp
+  Project6Catalogue.cpp
+  Project6PortableFingerprint.cpp
+F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\Override.h(137,7): warning C4250: 'KeyOverride': inherits 'Override::Override::ParseIniSection' via dominance [F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\DirectX11.vcxproj]
+  (compiling source file 'Hunting.cpp')
+      F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\Override.h(125,7):
+      see declaration of 'Override::ParseIniSection'
+  
+  UnifiedOverlay.cpp
+  RenderDocBridge.cpp
+F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\Override.h(137,7): warning C4250: 'KeyOverride': inherits 'Override::Override::ParseIniSection' via dominance [F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\DirectX11.vcxproj]
+  (compiling source file 'IniHandler.cpp')
+      F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\Override.h(125,7):
+      see declaration of 'Override::ParseIniSection'
+  
+  imgui.cpp
+  imgui_draw.cpp
+  imgui_tables.cpp
+  imgui_widgets.cpp
+  imgui_impl_win32.cpp
+  imgui_impl_dx11.cpp
+  stdafx.cpp
+C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\include\xutility(4813,18): warning C4244: '=': conversion from 'wchar_t' to 'char', possible loss of data [F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\DirectX11.vcxproj]
+  (compiling source file 'IniHandler.cpp')
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\include\xutility(4813,18):
+      the template instantiation context (the oldest one first) is
+          F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\IniHandler.cpp(703,17):
+          see reference to function template instantiation 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string<std::_String_iterator<std::_String_val<std::_Simple_types<_Elem>>>,0>(_Iter,_Iter,const _Alloc &)' being compiled
+          with
+          [
+              _Elem=wchar_t,
+              _Iter=std::_String_iterator<std::_String_val<std::_Simple_types<wchar_t>>>,
+              _Alloc=std::allocator<char>
+          ]
+              F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\IniHandler.cpp(703,17):
+              see the first reference to 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string' in 'glob_to_regex'
+          C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\include\xstring(812,17):
+          see reference to function template instantiation 'void std::basic_string<char,std::char_traits<char>,std::allocator<char>>::_Construct_from_iter<wchar_t*,wchar_t*,_Size_type>(_Iter,const _Sent,_Size)' being compiled
+          with
+          [
+              _Size_type=std::+::_Size_type,
+              _Iter=wchar_t *,
+              _Sent=wchar_t *,
+              _Size=std::+::_Size_type
+          ]
+          C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\include\xstring(968,18):
+          see reference to function template instantiation '_OutIt *std::_Copy_n_unchecked4<wchar_t*,_Size,char*>(_InIt,_SizeTy,_OutIt)' being compiled
+          with
+          [
+              _OutIt=char *,
+              _Size=std::+::_Size_type,
+              _InIt=wchar_t *,
+              _SizeTy=std::+::_Size_type
+          ]
+  
+F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\Override.h(137,7): warning C4250: 'KeyOverride': inherits 'Override::Override::ParseIniSection' via dominance [F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\DirectX11.vcxproj]
+  (compiling source file 'Override.cpp')
+      F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\DirectX11\Override.h(125,7):
+      see declaration of 'Override::ParseIniSection'
+  
+  Generating code
+  Previous IPDB not found, fall back to full compilation.
+  HookAddresses.c
+     Creating library F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\builds\x64\Release\d3d11.lib and object F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\builds\x64\Release\d3d11.exp
+  Generating code
+  Previous IPDB not found, fall back to full compilation.
+  All 2979 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  cmd_Decompiler.vcxproj -> F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\builds\x64\Release\cmd_Decompiler.exe
+  Copy D3Dcompiler_46.dll
+  C:\Program Files (x86)\Windows Kits\10\redist\d3d\x64\d3dcompiler_47.dll
+  1 File(s) copied
+  All 17620 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  DirectX11.vcxproj -> F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\builds\x64\Release\d3d11.dll
+  Copy all Dependencies to target directory.
+  C:\Program Files (x86)\Windows Kits\10\Redist\D3D\x64\d3dcompiler_47.dll
+  1 File(s) copied
+  F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\Dependencies\d3dx.ini
+  F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\Dependencies\uninstall.bat
+  F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\Dependencies\ShaderFixes\mouse.hlsl
+  F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\Dependencies\ShaderFixes\mouse.ini
+  F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\Dependencies\ShaderFixes\upscale.hlsl
+  F:\Isolated\Project6\Project 6\Working-Test-dir\Project6.Runtime\Dependencies\ShaderFixes\upscale.ini
+  6 File(s) copied

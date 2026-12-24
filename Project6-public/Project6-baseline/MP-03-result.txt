@@ -1,0 +1,38 @@
+            8664 machine (x64)
+2026.11.25.0000.0000 
+SHA256 hash of C:\000_FFXIV\SquareEnix\FINAL FANTASY XIV - A Realm Reborn\game\d3d11.dll:
+89798574a080b13d94461824f1e30b7027940895129d227549d7aa68f333950d
+CertUtil: -hashfile command completed successfully.
+schema	stage	hash	bytecode_bytes	dxbc	dxbc_chunks	sm_major	sm_minor	cbuffer_count	texture_count	sampler_count	uav_count	input_count	output_count	shape_hash	instruction_count	texture_instr_count	flow_control_count	pf_version	pf_status	pf_hash	pf_instr	pfc_version	pfc_hash
+header columns: 24
+catalogue rows by schema: {'6': 31014}; schema-5/6 rows with the right column count: 31014 (schema 5: 0, schema 6: 31014); malformed: 0
+pf_version values: {'1': 31014}
+pf_status by stage (all rows):
+  cs: {'ok': 24}
+  ds: {'ok': 2}
+  gs: {'ok': 5}
+  hs: {'ok': 2}
+  ps: {'ok': 29955}
+  vs: {'ok': 1026}
+distinct shaders with schema-5/6 rows: 31014; of those recorded under BOTH schema 5 and 6: 0
+determinism: shaders whose rows disagree on pf_status/pf_hash/pf_instr: 0; on pfc_hash among schema-6 rows: 0
+golden comparison: 317 of 317 reference shaders were seen; pfc_hash verified against golden for 317 of them; mismatching rows: 0
+info: pf_instr equals the STAT instruction_count for 30961 of 31014 ok rows (not a pass criterion; they can legitimately differ)
+
+RESULT: PASS
+---- BASELINE ---- 
+catalogue rows by schema: {'1': 124054, '2': 31014, '3': 31014, '4': 203983, '5': 31014, '6': 31014}; schema-5/6 rows with the right column count: 62028 (schema 5: 31014, schema 6: 31014); malformed: 0
+pf_version values: {'1': 62028}
+pf_status by stage (all rows):
+  cs: {'ok': 48}
+  ds: {'ok': 4}
+  gs: {'ok': 10}
+  hs: {'ok': 4}
+  ps: {'ok': 59910}
+  vs: {'ok': 2052}
+distinct shaders with schema-5/6 rows: 31014; of those recorded under BOTH schema 5 and 6: 31014
+determinism: shaders whose rows disagree on pf_status/pf_hash/pf_instr: 0; on pfc_hash among schema-6 rows: 0
+golden comparison: 317 of 317 reference shaders were seen; pfc_hash verified against golden for 317 of them; mismatching rows: 0
+info: pf_instr equals the STAT instruction_count for 61922 of 62028 ok rows (not a pass criterion; they can legitimately differ)
+
+RESULT: PASS
